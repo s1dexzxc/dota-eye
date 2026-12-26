@@ -1,0 +1,11 @@
+[package]
+name = "ascii_eye"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+cpal = "0.18.2"
+device_query = "4.0.1"
+macroquad = "0.4.16"
+serde_json = "1.0.157"
+winapi = { version = "0.3.9", features = ["winuser"] }
