@@ -8,7 +8,7 @@ cpal = "0.15.2"
 device_query = "4.0.1"
 macroquad = "0.4.14"
 serde_json = "1.0.142"
-winapi = { version = "0.3.9", features = ["winuser"] }
+winapi = { version = "0.3.9", features = ["winuser", "processthreadsapi", "winbase"] }
 
 [profile.release]
 opt-level = 3
