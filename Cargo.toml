@@ -1,11 +1,17 @@
 [package]
 name = "ascii_eye"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
 
 [dependencies]
-cpal = "0.18.2"
+cpal = "0.15.2"
 device_query = "4.0.1"
-macroquad = "0.4.16"
-serde_json = "1.0.157"
+macroquad = "0.4.14"
+serde_json = "1.0.142"
 winapi = { version = "0.3.9", features = ["winuser"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
