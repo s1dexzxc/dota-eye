@@ -656,25 +656,17 @@ async fn main() {
             };
             draw_rectangle_lines(qx - 18.0, qy - dims.height - 8.0, dims.width + 36.0, dims.height + 18.0, 2.0, qc);
             draw_text(&text, qx, qy, qf, qc);
+        next_frame().await;
+
+        let target_frame = Duration::from_millis(16);
+        let elapsed = last_frame.elapsed();
+        if elapsed < target_frame {
+            thread::sleep(target_frame - elapsed);
         }
-
-        render_hud(sw, sh, apm, &apm_hist, &key_glow, bass, peak, in_match, &hero, hp, alive, kills, lh, dn, clock, k_flash, rage, theme_idx, &panels, cfg_ok, demo_ttl > 0.0);
-
-        let target_frame = Duration::from_millis(22);
-let elapsed = last_frame.elapsed();
-if elapsed < target_frame {
-    thread::sleep(target_frame - elapsed);
-}
-last_frame = Instant::now();
-next_frame().await;
+        last_frame = Instant::now();
     }
 }
 
-fn toggle_btn(x: f32, y: f32, open: bool, border: Color, accent: Color) {
-    draw_rectangle(x, y, 26.0, 24.0, Color::from_rgba(22, 14, 34, 255));
-    draw_rectangle_lines(x, y, 26.0, 24.0, 1.5, border);
-    draw_text(if open { "-" } else { "+" }, x + 8.0, y + 18.0, 20.0, accent);
-}
 
 fn render_hud(
     sw: f32,
