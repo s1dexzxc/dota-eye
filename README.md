@@ -1,9 +1,11 @@
 ![Dota Eye Demo](ww.gif)
 # Dota Eye
-![GitHub release](https://shields.io)
-![Downloads](https://shields.io)
-![Platform](https://shields.io)
-![Rust](https://shields.io)
+<p>
+  <img src="https://shields.io" alt="Release">
+  <img src="https://shields.io" alt="Downloads">
+  <img src="https://shields.io" alt="Platform">
+  <img src="https://shields.io" alt="Rust">
+</p>
 
 
 
