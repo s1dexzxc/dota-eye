@@ -233,7 +233,6 @@ async fn main() {
     let glyphs: Vec<String> = CHARS.iter().map(|&b| (b as char).to_string()).collect();
     let mut last_frame = Instant::now();
 
-
     loop {
         let (sw, sh) = (screen_width(), screen_height());
 
@@ -592,7 +591,7 @@ async fn main() {
                         let idx = (val * (CHARS.len() - 1) as f32) as usize;
                         let gain = 0.55 + val * 0.55;
 
-                                                if idx > 0 {
+                        if idx > 0 {
                             draw_text(
                                 &glyphs[idx],
                                 px,
@@ -635,10 +634,34 @@ async fn main() {
                             ),
                         );
                     }
-
                 }
             }
         }
+
+        render_hud(
+            sw,
+            sh,
+            apm,
+            &apm_hist,
+            &key_glow,
+            bass,
+            peak,
+            in_match,
+            &hero,
+            hp,
+            alive,
+            kills,
+            lh,
+            dn,
+            clock,
+            k_flash,
+            rage,
+            theme_idx,
+            &panels,
+            cfg_ok,
+            demo_ttl > 0.0,
+        );
+
         if q_ttl > 0.01 && !quote.is_empty() {
             let alpha = (q_ttl.min(1.0) * 255.0) as u8;
             let text = format!("\"{}\"", quote);
@@ -657,6 +680,7 @@ async fn main() {
             draw_rectangle_lines(qx - 18.0, qy - dims.height - 8.0, dims.width + 36.0, dims.height + 18.0, 2.0, qc);
             draw_text(&text, qx, qy, qf, qc);
         }
+
         next_frame().await;
 
         let target_frame = Duration::from_millis(16);
@@ -667,8 +691,6 @@ async fn main() {
         last_frame = Instant::now();
     }
 }
-
-
 
 fn render_hud(
     sw: f32,
@@ -871,6 +893,10 @@ fn render_hud(
             }
         }
         toggle_btn(sw - 50.0, sh - 37.0, true, border, accent);
+    } else {
+        draw_rectangle(sw - 54.0, sh - 42.0, 38.0, 34.0, panel);
+        draw_rectangle_lines(sw - 54.0, sh - 42.0, 38.0, 34.0, 1.5, border);
+        toggle_btn(sw - 46.0, sh - 36.0, false, border, accent);
     }
 }
 
@@ -888,7 +914,6 @@ fn spawn_audio(state: Arc<Mutex<State>>) {
         if let cpal::SampleFormat::F32 = cfg.sample_format() {
             if let Ok(s) = dev.build_input_stream(
                 &cfg.config(),
-
                 move |data: &[f32], _| {
                     let (mut sq, mut mv) = (0.0_f32, 0.0_f32);
                     for &v in data.iter().step_by(4) {
