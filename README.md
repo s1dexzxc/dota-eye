@@ -19,6 +19,10 @@
 1. Скачайте файл `ascii_eye.exe` со страницы релизов и запустите его.
 2. Перетащите окно на второй экран и нажмите `F11` (или сделайте двойной клик) для полноэкранного режима.
 3. Нажмите `[DEMO]` в нижней панели, чтобы проверить анимации без запуска матча.
+  
+## Безопасность и VAC
+- **100% безопасно для аккаунта:** программа использует официальный интерфейс **Dota 2 Game State Integration (GSI)**, не читает память процесса `dota2.exe` и не вмешивается в файлы игры.
+- **Открытая сборка:** релизный `.exe` компилируется автоматически серверами GitHub Actions прямо из исходного кода этого репозитория.
 
 ---
 
@@ -33,3 +37,7 @@ An interactive ASCII overlay for a second monitor written in Rust that reacts to
 ### Usage & Build
 1. Grab `ascii_eye.exe` from the Releases tab, move it to your second display, and press `F11`.
 2. To compile manually, run `cargo build --release` in the project root.
+   
+## Security & Anti-Cheat
+- **100% VAC Safe:** uses official **Dota 2 Game State Integration (GSI)** over localhost without reading game memory or injecting DLLs.
+- **Transparent Builds:** release binaries are compiled automatically via GitHub Actions directly from the public source code.
