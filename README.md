@@ -1,38 +1,35 @@
-![Dota Eye Demo](ww.gif)
-# Dota Eye
-
-Интерактивный ASCII-оверлей для второго монитора на Rust. Реагирует на движение курсора, APM клавиатуры, системный звук и события матча в Dota 2 через Game State Integration (GSI).
-
-## Возможности
-- **Слежение за курсором:** плавно отслеживает позицию мыши на всех мониторах.
-- **Интеграция с Dota 2 (GSI):** имя героя, полоса HP, убийства, добитые крипы (`LH/DN`), таймер матча, серии убийств (от `Double Kill` до `Rampage`), эффект ярости и тряски при уроне/фрагах, закрытие век при смерти и таймеры рун.
-- **Реакция на звук:** радужка и аура пульсируют в такт музыке и звукам системы.
-- **Кастомизация:** 7 цветовых тем, сворачиваемые панели интерфейса и встроенный `[DEMO]`-режим (`T`).
-- **Автонастройка:** автоматически находит Steam / Dota 2 на Windows и создаёт нужный `.cfg` файл при запуске.
-
-## Запуск (Windows)
-1. Скачайте `ascii_eye.exe` из раздела [Releases](../../releases) и запустите его.
-2. Перетащите окно на второй монитор и нажмите `F11` (или сделайте двойной клик) для полноэкранного режима без рамок.
-3. Нажмите `[DEMO]` в нижней панели, чтобы сразу протестировать анимации без захода в игру.
+<div align="center">
+  <h1>Dota Eye</h1>
+  <p><b>Интерактивный ASCII-оверлей для второго монитора на Rust</b></p>
+  <p>Реагирует на события Dota 2, движение мыши, APM и системный звук</p>
+  <br>
+  <img src="ww.gif" alt="Dota Eye Demo" width="750">
+</div>
 
 ---
 
-# Dota Eye (EN)
+## Возможности
+- **Реакция на игру:** отображение живого КДА, золота, HP, таймера рун и эффектов при сериях убийств.
+- **Отслеживание ввода:** плавное слежение зрачка за курсором на всех экранах и счётчик APM.
+- **Аудио-реактивность:** пульсация радужки и ауры в такт музыке или звукам из игры.
+- **Настройка вида:** 7 цветовых тем, сворачиваемые панели HUD и тестовый режим `[DEMO]` по клавише `T`.
+- **Автонастройка:** программа сама находит папку Steam и создаёт конфиг интеграции при старте.
 
-ASCII overlay for a second monitor written in Rust. Reacts to cursor movement, keyboard APM, system audio, and live Dota 2 match events via Game State Integration (GSI).
+## Быстрый старт (Windows)
+1. Скачайте файл `ascii_eye.exe` со страницы релизов и запустите его.
+2. Перетащите окно на второй экран и нажмите `F11` (или сделайте двойной клик) для полноэкранного режима.
+3. Нажмите `[DEMO]` в нижней панели, чтобы проверить анимации без запуска матча.
 
-## Features
-- **Eye Tracking:** Follows cursor position across monitors.
-- **Dota 2 GSI:** Live hero name, HP bar, kills, CS (`LH/DN`), match timer, killstreaks (`Double Kill` to `Rampage`), damage/kill rage effects, death lid animation, and rune timers.
-- **Audio Reactive:** Iris and aura pulse to system audio output.
-- **Customization:** 7 color themes, collapsible HUD panels, and built-in `[DEMO]` mode (`T`).
-- **Auto-Setup:** Finds Steam / Dota 2 on Windows and writes the GSI config automatically on startup.
+---
 
-## Usage
-1. Download `ascii_eye.exe` from [Releases](../../releases) and run it.
-2. Move the window to your second monitor and press `F11` (or double-click) for borderless fullscreen.
-3. Click `[DEMO]` in the bottom bar to preview animations immediately.
+## English Overview
+An interactive ASCII overlay for a second monitor written in Rust that reacts to mouse movement, keyboard APM, system audio, and live match events.
 
-## Build from Source
-```bash
-cargo build --release
+### Key Features
+- **Live Match Sync:** tracks hero stats, KDA, last hits, rune timers, and damage or killstreak visuals.
+- **Input & Audio:** follows your cursor across monitors and pulses with system sound output.
+- **Customization:** includes 7 color themes, collapsible panels, automatic config setup, and a built-in `[DEMO]` mode (`T`).
+
+### Usage & Build
+1. Grab `ascii_eye.exe` from the Releases tab, move it to your second display, and press `F11`.
+2. To compile manually, run `cargo build --release` in the project root.
