@@ -1,5 +1,10 @@
 ![Dota Eye Demo](ww.gif)
 # Dota Eye
+![GitHub release](https://shields.io)
+![Downloads](https://shields.io)
+![Platform](https://shields.io)
+![Rust](https://shields.io)
+
 
 Интерактивный ASCII-оверлей для второго монитора на Rust. Реагирует на движение курсора, APM клавиатуры, системный звук и события матча в Dota 2 через Game State Integration (GSI).
 
