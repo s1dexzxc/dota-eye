@@ -656,6 +656,7 @@ async fn main() {
             };
             draw_rectangle_lines(qx - 18.0, qy - dims.height - 8.0, dims.width + 36.0, dims.height + 18.0, 2.0, qc);
             draw_text(&text, qx, qy, qf, qc);
+        }
         next_frame().await;
 
         let target_frame = Duration::from_millis(16);
@@ -666,6 +667,7 @@ async fn main() {
         last_frame = Instant::now();
     }
 }
+
 
 
 fn render_hud(
