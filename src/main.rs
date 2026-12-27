@@ -892,7 +892,7 @@ fn spawn_audio(state: Arc<Mutex<State>>) {
 
         if let cpal::SampleFormat::F32 = cfg.sample_format() {
             if let Ok(s) = dev.build_input_stream(
-                cfg.into(),
+                cfg.config(),
                 move |data: &[f32], _| {
                     let (mut sq, mut mv) = (0.0_f32, 0.0_f32);
                     for &v in data.iter().step_by(4) {
