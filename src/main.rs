@@ -205,7 +205,12 @@ fn mix(a: f32, b: f32, t: f32) -> f32 {
 
 #[macroquad::main(window_conf)]
 async fn main() {
-    let cfg_ok = setup_gsi();
+    let cfg_ok = setup_gsi();    unsafe {
+        use winapi::um::processthreadsapi::{GetCurrentProcess, SetPriorityClass};
+        use winapi::um::winbase::ABOVE_NORMAL_PRIORITY_CLASS;
+        SetPriorityClass(GetCurrentProcess(), ABOVE_NORMAL_PRIORITY_CLASS);
+    }
+
     let state = Arc::new(Mutex::new(State::default()));
     spawn_audio(Arc::clone(&state));
     spawn_gsi(Arc::clone(&state));
