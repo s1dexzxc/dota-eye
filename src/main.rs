@@ -871,11 +871,12 @@ fn render_hud(
             }
         }
         toggle_btn(sw - 50.0, sh - 37.0, true, border, accent);
-    } else {
-        draw_rectangle(sw - 54.0, sh - 42.0, 38.0, 34.0, panel);
-        draw_rectangle_lines(sw - 54.0, sh - 42.0, 38.0, 34.0, 1.5, border);
-        draw_text("+", sw - 41.0, sh - 18.0, 22.0, accent);
     }
+}
+
+fn toggle_btn(x: f32, y: f32, open: bool, border: Color, accent: Color) {
+    draw_rectangle_lines(x, y, 22.0, 22.0, 1.5, border);
+    draw_text(if open { "-" } else { "+" }, x + 6.0, y + 16.0, 18.0, accent);
 }
 
 fn spawn_audio(state: Arc<Mutex<State>>) {
