@@ -231,6 +231,8 @@ async fn main() {
 
     let (cw, ch, fsize) = (10.0_f32, 16.0_f32, 16.0_f32);
     let glyphs: Vec<String> = CHARS.iter().map(|&b| (b as char).to_string()).collect();
+    let mut last_frame = Instant::now();
+
 
     loop {
         let (sw, sh) = (screen_width(), screen_height());
@@ -590,18 +592,20 @@ async fn main() {
                         let idx = (val * (CHARS.len() - 1) as f32) as usize;
                         let gain = 0.55 + val * 0.55;
 
-                        draw_text(
-                            &glyphs[idx],
-                            px,
-                            py,
-                            fsize,
-                            Color::from_rgba(
-                                (mix(mix(tr as f32, ar as f32, val), 165.0 + val * 90.0, rage) * gain).min(255.0) as u8,
-                                (mix(mix(tg as f32, ag as f32, val), 15.0 + val.powi(3) * 55.0, rage) * gain).min(255.0) as u8,
-                                (mix(mix(tb as f32, ab as f32, val), 25.0 + val.powi(3) * 45.0, rage) * gain).min(255.0) as u8,
-                                255,
-                            ),
-                        );
+                                                if idx > 0 {
+                            draw_text(
+                                &glyphs[idx],
+                                px,
+                                py,
+                                fsize,
+                                Color::from_rgba(
+                                    (mix(mix(tr as f32, ar as f32, val), 165.0 + val * 90.0, rage) * gain).min(255.0) as u8,
+                                    (mix(mix(tg as f32, ag as f32, val), 15.0 + val.powi(3) * 55.0, rage) * gain).min(255.0) as u8,
+                                    (mix(mix(tb as f32, ab as f32, val), 25.0 + val.powi(3) * 45.0, rage) * gain).min(255.0) as u8,
+                                    255,
+                                ),
+                            );
+                        }
                     }
                 } else {
                     let vp = (ny - bot_lid) / (top_lid - bot_lid).max(0.01);
@@ -617,22 +621,24 @@ async fn main() {
                     let b_sg = 55.0 + sc * 145.0 + (ag as f32 * 0.12);
                     let b_sb = 75.0 + sc * 155.0 + (ab as f32 * 0.12);
 
-                    draw_text(
-                        &glyphs[idx],
-                        px,
-                        py,
-                        fsize,
-                        Color::from_rgba(
-                            (mix(b_sr, b_sr + 55.0, rage) + veins * 140.0).min(255.0) as u8,
-                            mix(b_sg, b_sg * 0.28, rage).max(0.0).min(255.0) as u8,
-                            mix(b_sb, b_sb * 0.28, rage).max(0.0).min(255.0) as u8,
-                            255,
-                        ),
-                    );
+                    if idx > 0 {
+                        draw_text(
+                            &glyphs[idx],
+                            px,
+                            py,
+                            fsize,
+                            Color::from_rgba(
+                                (mix(b_sr, b_sr + 55.0, rage) + veins * 140.0).min(255.0) as u8,
+                                mix(b_sg, b_sg * 0.28, rage).max(0.0).min(255.0) as u8,
+                                mix(b_sb, b_sb * 0.28, rage).max(0.0).min(255.0) as u8,
+                                255,
+                            ),
+                        );
+                    }
+
                 }
             }
         }
-
         if q_ttl > 0.01 && !quote.is_empty() {
             let alpha = (q_ttl.min(1.0) * 255.0) as u8;
             let text = format!("\"{}\"", quote);
@@ -654,7 +660,13 @@ async fn main() {
 
         render_hud(sw, sh, apm, &apm_hist, &key_glow, bass, peak, in_match, &hero, hp, alive, kills, lh, dn, clock, k_flash, rage, theme_idx, &panels, cfg_ok, demo_ttl > 0.0);
 
-        next_frame().await;
+        let target_frame = Duration::from_millis(22);
+let elapsed = last_frame.elapsed();
+if elapsed < target_frame {
+    thread::sleep(target_frame - elapsed);
+}
+last_frame = Instant::now();
+next_frame().await;
     }
 }
 
